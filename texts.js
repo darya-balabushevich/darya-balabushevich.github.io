@@ -5,7 +5,7 @@
 // =========================================================================
 
 window.SITE_TEXTS = {
-  siteUrl: "https://darya-balabushevich.pages.dev",
+  siteUrl: "https://darya-balabushevich.github.io",
   operatorName: "Балабушевич Дарья Олеговна",
   operatorStatus: "частный практический психолог",
   operatorEmail: "DaryaBalabushevich.psy@gmail.com",
