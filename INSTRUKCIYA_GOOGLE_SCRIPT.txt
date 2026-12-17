@@ -1,0 +1,56 @@
+ИНСТРУКЦИЯ: КАК ПОДКЛЮЧИТЬ ЗАЯВКИ В TELEGRAM И GOOGLE ТАБЛИЦУ ЗА 5 МИНУТ (0 ₽)
+
+Шаг 1. Создайте бота в Telegram
+1. Откройте в Telegram @BotFather и отправьте команду /newbot
+2. Дайте имя (например, Zayavki Darya) и юзернейм (например, darya_psy_leads_bot).
+3. Скопируйте выданный TOKEN (выглядит как 123456:ABC-DEF...).
+4. Напишите своему новому боту любое сообщение (нажмите Start) и узнайте свой CHAT_ID через бота @userinfobot.
+
+Шаг 2. Создайте Google Таблицу и скрипт
+1. Создайте пустую Google Таблицу (например, «Заявки с сайта»).
+2. В верхнем меню нажмите: Расширения -> Apps Script.
+3. Удалите всё из редактора и вставьте код ниже (подставив свои TOKEN и CHAT_ID):
+
+function doPost(e) {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  var data = JSON.parse(e.postData.contents);
+
+  sheet.appendRow([
+    new Date(),
+    data.name,
+    data.channel || "Не указан",
+    data.contact,
+    data.city || "",
+    data.message || "",
+    data.source || ""
+  ]);
+
+  var token = "ВАШ_TELEGRAM_BOT_TOKEN";
+  var chatId = "ВАШ_CHAT_ID";
+  var text = "📩 Новая заявка с сайта!\n\n"
+           + "👤 Имя: " + data.name + "\n"
+           + "📲 Канал: " + (data.channel || "Не указан") + "\n"
+           + "🔗 Контакт: " + data.contact + "\n"
+           + "🌍 Город: " + (data.city || "не указан") + "\n"
+           + "💬 Запрос: " + (data.message || "не указан");
+
+  UrlFetchApp.fetch("https://api.telegram.org/bot" + token + "/sendMessage", {
+    method: "post",
+    contentType: "application/json",
+    payload: JSON.stringify({ chat_id: chatId, text: text })
+  });
+
+  return ContentService.createTextOutput("OK");
+}
+
+Шаг 3. Опубликуйте скрипт
+1. Нажмите справа сверху «Начать развертывание» -> «Новое развертывание».
+2. Выберите тип: «Веб-приложение».
+3. В поле «У кого есть доступ» выберите: «Все» (Anyone).
+4. Нажмите «Развернуть» и дайте разрешение на доступ к таблице.
+5. Скопируйте полученную ссылку (https://script.google.com/macros/s/.../exec).
+
+Шаг 4. Вставьте ссылку в сайт
+1. Откройте файл index.html в Блокноте.
+2. Найдите строку: const GOOGLE_SCRIPT_URL = "YOUR_GOOGLE_APPS_SCRIPT_URL";
+3. Замените YOUR_GOOGLE_APPS_SCRIPT_URL на вашу скопированную ссылку и сохраните файл.
